@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "Conch – Voice Message Downloader for Instagram",
+  "short_name": "Conch",
+  "version": "1.0.0",
+  "description": "Instagram Web DM'lerindeki sesli mesajları yakalar ve indirir. Hesap yok, sunucu yok. Resmî Instagram ürünü değildir.",
+  "minimum_chrome_version": "102",
+  "icons": { "16": "icons/icon-16.png", "32": "icons/icon-32.png", "48": "icons/icon-48.png", "128": "icons/icon-128.png" },
+  "permissions": ["webRequest", "downloads", "storage"],
+  "host_permissions": [
+    "https://*.instagram.com/*",
+    "https://*.cdninstagram.com/*",
+    "https://*.fbcdn.net/*",
+    "https://*.fbsbx.com/*"
+  ],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["https://www.instagram.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "Conch: ses kayıtlarını göster",
+    "default_popup": "popup.html",
+    "default_icon": { "16": "icons/icon-16.png", "32": "icons/icon-32.png" }
+  }
+}
